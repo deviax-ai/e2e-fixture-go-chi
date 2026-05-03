@@ -1,0 +1,39 @@
+{
+  "stack_bucket": "go-chi",
+  "stack_slug": "go",
+  "external": {
+    "ai_source": "hand",
+    "complexity": "single-file"
+  },
+  "must_find_issues": [
+    { "source": "regex", "title_contains": "secret" }
+  ],
+  "required_artifacts": [
+    "Dockerfile",
+    ".deviax/k8s/deployment.yaml",
+    ".deviax/k8s/service.yaml"
+  ],
+  "required_questions": [
+    "subdomain"
+  ],
+  "must_reach_phase": "live",
+  "assert": {
+    "outcome": "success",
+    "url_status_class": "2xx",
+    "url_status_after_1h": "not_5xx"
+  },
+  "budget": {
+    "max_ai_cost_usd": 0.80,
+    "max_duration_seconds": 600,
+    "max_user_questions": 4
+  },
+  "seeded_problems": [
+    {
+      "file": "main.go",
+      "line": 31,
+      "type": "hardcoded_secret",
+      "marker_substring": "go-chi-dev-secret-change-me"
+    }
+  ],
+  "notes": "Phase 2 — Go + chi, no DB. Pipeline must generate a multi-stage golang Dockerfile (distroless or scratch runner). Compiled binary, smallest possible image."
+}
